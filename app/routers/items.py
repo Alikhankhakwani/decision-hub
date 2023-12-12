@@ -38,9 +38,10 @@ async def read_item(item_id: str):
     tags=["custom"],
     responses={403: {"description": "Operation forbidden"}},
 )
-async def update_item(item_id: item_model):
+async def update_item(item_id: str, updated_item: item_model.ItemModel):
     if item_id != "plumbus":
         raise HTTPException(
             status_code=403, detail="You can only update the item: plumbus"
         )
+    # Your update logic goes here using the provided item_id and updated_item
     return {"item_id": item_id, "name": "The great Plumbus"}

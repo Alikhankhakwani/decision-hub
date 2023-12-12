@@ -25,7 +25,7 @@ async def read_item(item_id: str):
     all_items = [
         item_model.ItemModel(id=1,name="my item one",item_type="general"),
         item_model.ItemModel(id=2,name="my item two",item_type="common"),
-        item_model.ItemModel(id=3,name="my item three",item_type="main"),
+        item_model.ItemModel(id=3,name="my item three",item_type=1),
     ]
     return all_items
     # if item_id not in fake_items_db:

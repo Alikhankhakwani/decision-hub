@@ -1,5 +1,5 @@
 from pydantic import BaseModel
 class ItemModel(BaseModel):
-    id:str
+    id:int
     name:str
-    item_type:str | int
+    item_type:int | str

@@ -1,24 +1,17 @@
-from fastapi import Depends, FastAPI
-
-from .dependencies import get_query_token, get_token_header
+from fastapi import Depends, FastAPI, HTTPException
 from .internal import admin
-from .routers import items, users
+from .routers import items, users, token
+from .utils.token_utils import verify_current_token
 
+app = FastAPI()
 
-app = FastAPI(dependencies=[Depends(get_query_token)])
-
-
-app.include_router(users.router)
-app.include_router(items.router)
+app.include_router(token.router)
+app.include_router(users.router, dependencies=[Depends(verify_current_token)])
+app.include_router(items.router, dependencies=[Depends(verify_current_token)])
 app.include_router(
     admin.router,
     prefix="/admin",
     tags=["admin"],
-    dependencies=[Depends(get_token_header)],
+    dependencies=[Depends(verify_current_token)],
     responses={418: {"description": "I'm a teapot"}},
 )
-
-
-@app.get("/")
-async def root():
-    return {"message": "Hello Bigger Applications!"}

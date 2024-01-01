@@ -1,8 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 
+from app.models.schemas_model.item_model import ItemModel
 
-
-from ..models import item_model
 
 router = APIRouter(
     prefix="/items",
@@ -23,9 +22,9 @@ async def read_items():
 @router.get("/{item_id}")
 async def read_item(item_id: str):
     all_items = [
-        item_model.ItemModel(id=1,name="my item one",item_type="general"),
-        item_model.ItemModel(id=2,name="my item two",item_type="common"),
-        item_model.ItemModel(id=3,name="my item three",item_type=1),
+        ItemModel(id=1,name="my item one",item_type="general"),
+        ItemModel(id=2,name="my item two",item_type="common"),
+        ItemModel(id=3,name="my item three",item_type=1),
     ]
     return all_items
     # if item_id not in fake_items_db:
@@ -38,7 +37,7 @@ async def read_item(item_id: str):
     tags=["custom"],
     responses={403: {"description": "Operation forbidden"}},
 )
-async def update_item(item_id: str, updated_item: item_model.ItemModel):
+async def update_item(item_id: str, updated_item: ItemModel):
     if item_id != "plumbus":
         raise HTTPException(
             status_code=403, detail="You can only update the item: plumbus"

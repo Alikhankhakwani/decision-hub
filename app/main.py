@@ -1,7 +1,13 @@
-from fastapi import Depends, FastAPI, HTTPException
+from fastapi import Depends, FastAPI
 from .internal import admin
 from .routers import items, users, token
+from dotenv import load_dotenv
 from .utils.token_utils import verify_current_token
+from pathlib import Path
+
+env_path = Path("app/.env")
+
+load_dotenv(dotenv_path=env_path)
 
 app = FastAPI()
 

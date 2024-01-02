@@ -1,12 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException
 
-from app.models.schemas_model.item_model import ItemModel
+from app.models.schema_models.item_model import ItemModel
 
 
 router = APIRouter(
     prefix="/items",
     tags=["items"],
-    # dependencies=[Depends()],
     responses={404: {"description": "Not found"}},
 )
 
@@ -22,9 +21,9 @@ async def read_items():
 @router.get("/{item_id}")
 async def read_item(item_id: str):
     all_items = [
-        ItemModel(id=1,name="my item one",item_type="general"),
-        ItemModel(id=2,name="my item two",item_type="common"),
-        ItemModel(id=3,name="my item three",item_type=1),
+        ItemModel(id=1, name="my item one", item_type="general"),
+        ItemModel(id=2, name="my item two", item_type="common"),
+        ItemModel(id=3, name="my item three", item_type=1),
     ]
     return all_items
     # if item_id not in fake_items_db:

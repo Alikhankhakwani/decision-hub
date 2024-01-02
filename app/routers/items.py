@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 
-from app.models.schema_models.item_model import ItemModel
+from models.schema_models.item_model import ItemModel
 
 
 router = APIRouter(

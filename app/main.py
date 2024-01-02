@@ -1,10 +1,10 @@
 from fastapi import Depends, FastAPI
-from .routers import items, users, token, admin
+from routers import items, users, token, admin
 from dotenv import load_dotenv
-from .utils.token_utils import verify_current_token
+from utils.token_utils import verify_current_token
 from pathlib import Path
 
-env_path = Path("app/.env")
+env_path = Path(".env")
 
 load_dotenv(dotenv_path=env_path)
 

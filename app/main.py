@@ -1,8 +1,12 @@
-from fastapi import Depends, FastAPI
-from routers import items, users, token, admin
-from dotenv import load_dotenv
 from utils.token_utils import verify_current_token
+from routers import items, users, token, admin
+from fastapi import Depends, FastAPI
+from dotenv import load_dotenv
 from pathlib import Path
+from internal.database_setup import engine
+from models.db_models import user
+
+user.Base.metadata.create_all(bind=engine)
 
 env_path = Path(".env")
 

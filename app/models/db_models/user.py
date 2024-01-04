@@ -17,6 +17,7 @@ class User(Timestamp, Base):
     __tablename__ = "users"
 
     id = Column(Integer, primary_key=True, index=True)
+    uuid = Column(String(150), unique=True, nullable=False)
     email = Column(String(100), unique=True, index=True, nullable=False)
     role = Column(Enum(Role))
 

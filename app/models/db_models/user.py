@@ -1,7 +1,7 @@
 from sqlalchemy import Boolean, Column, ForeignKey, Integer, String, Enum, Text
 from internal.database_setup import Base
 from sqlalchemy.orm import relationship
-from utils.mixins import Timestamp
+from helper.mixins import Timestamp
 import enum
 
 
@@ -20,7 +20,7 @@ class User(Timestamp, Base):
     uuid = Column(String(150), unique=True, nullable=False)
     email = Column(String(100), unique=True, index=True, nullable=False)
     role = Column(Enum(Role))
-
+    is_active = Column(Boolean, default=True)
     profile = relationship("Profile", back_populates="owner", uselist=False)
 
 
@@ -31,7 +31,6 @@ class Profile(Timestamp, Base):
     first_name = Column(String(50), nullable=False)
     last_name = Column(String(50), nullable=True)
     bio = Column(Text, nullable=True)
-    is_active = Column(Boolean, default=True)
     user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
 
     owner = relationship("User", back_populates="profile")

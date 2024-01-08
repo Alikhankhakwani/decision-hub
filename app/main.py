@@ -1,4 +1,4 @@
-from utils.token_utils import verify_current_token
+from helper.token_utils import verify_current_token
 from routers import items, users, token, admin
 from fastapi import Depends, FastAPI
 from dotenv import load_dotenv

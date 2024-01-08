@@ -1,6 +1,12 @@
 from fastapi import APIRouter
 from typing import List
-from routers.utils.user_util import get_user, get_user_by_email, get_users, create_user
+from routers.utils.user_util import (
+    get_user,
+    get_user_by_email,
+    get_users,
+    create_user,
+    delete_user_by_id,
+)
 from typing import Annotated
 from fastapi.encoders import jsonable_encoder
 
@@ -33,6 +39,12 @@ async def get_user_route(id: int, db: Session = Depends(get_db)):
 async def get_user_by_email_route(email: str, db: Session = Depends(get_db)):
     user = get_user_by_email(db=db, email=email)
     return user
+
+
+@router.delete("/delete/{id}")
+async def delete_user_by_id_route(id: int, db: Session = Depends(get_db)):
+    deleted = delete_user_by_id(db=db, id=id)
+    return deleted
 
 
 @router.get("/profile")

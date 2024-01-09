@@ -47,7 +47,7 @@ async def delete_user_by_id_route(id: int, db: Session = Depends(get_db)):
     return deleted
 
 
-@router.get("/profile")
+@router.get("/profile/{id}")
 async def get_profile_route(id: int, db: Session = Depends(get_db)):
     user = get_user(db=db, user_id=id)
     return user.profile

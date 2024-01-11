@@ -22,3 +22,8 @@ class User(UserBase):
 
     class Config:
         orm_mode = True
+
+
+class UserUpdate(BaseModel):
+    email: str
+    updated_at: datetime

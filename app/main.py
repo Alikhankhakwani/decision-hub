@@ -14,11 +14,11 @@ env_path = Path(".env")
 load_dotenv(dotenv_path=env_path)
 
 app = FastAPI(
-    title="FAST API PROJECT",
-    description="A user based template to perform crud operations",
+    title="DECISION HUB DHAM",
+    description="DHA Executive Dashboard API's",
     version="v1.0.0",
-    terms_of_service="https://fastapi.tiangolo.com/",
-    contact={"name": "osama buzdar".title(), "email": "engr.osamabuzdar@gmail.com"},
+    terms_of_service="https://www.dhamultan.org",
+    contact={"name": "osama buzdar".title(), "email": "osama.buzdar@dhamultan.org"},
 )
 
 app.include_router(

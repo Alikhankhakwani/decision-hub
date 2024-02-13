@@ -2,7 +2,7 @@
 name = "app"
 version = "0.1.0"
 description = ""
-authors = ["osama buzdar <engr.osamabuzdar@gmail.com>"]
+authors = ["osama buzdar <osama.buzdar@dhamultan.org>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]

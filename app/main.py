@@ -1,5 +1,6 @@
+from routers import inventory
 from helper.token_utils import verify_current_token
-from routers import items, users, token, admin, profiles
+from routers import users, token, admin, profiles
 from internal.database_setup import engine
 from fastapi import Depends, FastAPI
 from models.db_models import user, profile
@@ -26,21 +27,22 @@ app.include_router(
 )
 
 app.include_router(
-    users.router,
+    inventory.router,
     # dependencies=[Depends(verify_current_token)],
 )
 
-app.include_router(
-    profiles.router,
-    # dependencies=[Depends(verify_current_token)],
-)
+# app.include_router(
+#     users.router,
+#     # dependencies=[Depends(verify_current_token)],
+# )
 
-app.include_router(
-    items.router,
-    dependencies=[Depends(verify_current_token)],
-)
+# app.include_router(
+#     profiles.router,
+#     # dependencies=[Depends(verify_current_token)],
+# )
 
-app.include_router(
-    admin.router,
-    dependencies=[Depends(verify_current_token)],
-)
+
+# app.include_router(
+#     admin.router,
+#     dependencies=[Depends(verify_current_token)],
+# )

@@ -3,6 +3,7 @@ import json
 import os
 from datetime import date
 from pathlib import Path
+from helper.download_file import download_file
 
 
 def get_finance_store_pro(db):
@@ -32,7 +33,8 @@ def get_finance_store_pro(db):
         with gzip.open(file_path, "wt", encoding="utf-8") as f:
             json.dump(rows_json, f, indent=4)
 
-        return {"status": f"Data has been successfully inserted {file_path}"}
+        download_file(file_path)
+        return {"status": f"Data has been successfully inserted"}
     except Exception as e:
         return {"error": f"An error occurred: {e}"}
     finally:

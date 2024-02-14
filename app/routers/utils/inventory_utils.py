@@ -31,7 +31,6 @@ def get_inventory_store_pro(db):
         file_path = os.path.join(downloads_path, "data.json.gz")
         with gzip.open(file_path, "wt", encoding="utf-8") as f:
             json.dump(rows_json, f, indent=4)
-
         return {"status": f"Data has been successfully inserted {file_path}"}
     except Exception as e:
         return {"error": f"An error occurred: {e}"}

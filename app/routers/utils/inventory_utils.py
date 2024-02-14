@@ -8,7 +8,7 @@ from pathlib import Path
 def get_inventory_store_pro(db):
     try:
         cursor = db.cursor()
-        query = "GHQ_WR_legalcases"
+        query = "GHQ_WR_inv_data"
         cursor.execute(query)
 
         keys = [column[0] for column in cursor.description]
@@ -32,7 +32,7 @@ def get_inventory_store_pro(db):
         with gzip.open(file_path, "wt", encoding="utf-8") as f:
             json.dump(rows_json, f, indent=4)
 
-        return {"message": f"Data written to {file_path}"}
+        return {"status": f"Data has been successfully inserted {file_path}"}
     except Exception as e:
         return {"error": f"An error occurred: {e}"}
     finally:

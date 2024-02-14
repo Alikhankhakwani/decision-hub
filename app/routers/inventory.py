@@ -4,12 +4,12 @@ from sqlalchemy.orm import Session
 from routers.utils.inventory_utils import get_inventory_store_pro
 
 router = APIRouter(
-    prefix="/inv",
+    prefix="/inv_data",
     tags=["inventory"],
     responses={404: {"description": "Not found"}},
 )
 
 
-@router.get("/")
-async def read_inventory(db: Session = Depends(get_db)):
+@router.post("/")
+async def inventory(db: Session = Depends(get_db)):
     return get_inventory_store_pro(db)

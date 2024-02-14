@@ -41,7 +41,7 @@ app.include_router(
 
 app.include_router(
     inventory.router,
-    # dependencies=[Depends(verify_current_token)],
+    dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(

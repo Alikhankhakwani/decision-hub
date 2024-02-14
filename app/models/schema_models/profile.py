@@ -1,15 +1,15 @@
-from pydantic import BaseModel
+# from pydantic import BaseModel
 
 
-class ProfileBase(BaseModel):
-    first_name: str
-    last_name: str
-    bio: str
+# class ProfileBase(BaseModel):
+#     first_name: str
+#     last_name: str
+#     bio: str
 
 
-class ProfileCreate(ProfileBase):
-    user_id: int
+# class ProfileCreate(ProfileBase):
+#     user_id: int
 
 
-class ProfileUpdate(ProfileBase):
-    ...
+# class ProfileUpdate(ProfileBase):
+#     ...

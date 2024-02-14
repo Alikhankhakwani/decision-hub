@@ -1,29 +1,29 @@
-from pydantic import BaseModel
-from datetime import datetime
+# from pydantic import BaseModel
+# from datetime import datetime
 
-from models.db_models.user import Role
-
-
-class UserBase(BaseModel):
-    email: str
-    role: Role
+# from models.db_models.user import Role
 
 
-class UserCreate(UserBase):
-    uuid: str
+# class UserBase(BaseModel):
+#     email: str
+#     role: Role
 
 
-class User(UserBase):
-    id: int
-    uuid: str
-    is_active: bool
-    created_at: datetime
-    updated_at: datetime
-
-    class Config:
-        orm_mode = True
+# class UserCreate(UserBase):
+#     uuid: str
 
 
-class UserUpdate(BaseModel):
-    email: str
-    updated_at: datetime
+# class User(UserBase):
+#     id: int
+#     uuid: str
+#     is_active: bool
+#     created_at: datetime
+#     updated_at: datetime
+
+#     class Config:
+#         orm_mode = True
+
+
+# class UserUpdate(BaseModel):
+#     email: str
+#     updated_at: datetime

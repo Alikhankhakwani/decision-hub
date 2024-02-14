@@ -23,18 +23,18 @@ def verify_token(token: str):
         )
         return payload
     except jwt.ExpiredSignatureError:
-        raise HTTPException(status_code=401, detail="Token has expired")
+        return None  # Token has expired
     except jwt.InvalidTokenError:
-        raise HTTPException(status_code=401, detail="Invalid token")
+        return None  # Invalid token
 
 
 def verify_credentials(username: str, password: str):
-    return (
-        username == os.getenv("SECRET_USERNAME")
-        and password == os.getenv("SECRET_PASSWORD")
-        # and auth_key == os.getenv("AUTH_KEY")
+    return username == os.getenv("SECRET_USERNAME") and password == os.getenv(
+        "SECRET_PASSWORD"
     )
 
 
 async def verify_current_token(token: str = Depends(verify_token)):
+    if not token:
+        raise HTTPException(status_code=401, detail="Invalid token")
     return token

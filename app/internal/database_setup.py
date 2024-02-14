@@ -1,26 +1,29 @@
-# from sqlalchemy import create_engine
-# from sqlalchemy.ext.declarative import declarative_base
-# from sqlalchemy.orm import sessionmaker
+import pyodbc
 
-# SQLALCHEMY_DATABASE_URL = "postgresql://postgres:121223@localhost/mydb"
+server = "192.168.2.1\\dhaerp"
+database = "DHA"
+username = "sa"
+password = "islamabad3#4$"
 
-# engine = create_engine(
-#     SQLALCHEMY_DATABASE_URL,
-#     connect_args={},
-#     future=True,
-# )
-# SessionLocal = sessionmaker(
-#     autocommit=False,
-#     autoflush=False,
-#     bind=engine,
-# )
+SQLALCHEMY_DATABASE_URL = (
+    "DRIVER={ODBC Driver 17 for SQL Server};\
+                              SERVER="
+    + server
+    + ";\
+                              DATABASE="
+    + database
+    + ";\
+                              UID="
+    + username
+    + ";\
+                              PWD="
+    + password
+)
 
-# Base = declarative_base()
 
-
-# def get_db():
-#     db = SessionLocal()
-#     try:
-#         yield db
-#     finally:
-#         db.close()
+def get_db():
+    db = pyodbc.connect(SQLALCHEMY_DATABASE_URL)
+    try:
+        yield db
+    finally:
+        db.close()

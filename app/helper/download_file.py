@@ -1,3 +1,7 @@
+import os
+from fastapi.responses import FileResponse
+from pathlib import Path
+
 
 def download_file(file_path):
     try:
@@ -9,6 +13,10 @@ def download_file(file_path):
         os.rename(file_path, moved_file_path)
 
         # Return the file as a FileResponse
-        return FileResponse(moved_file_path, media_type="application/gzip", filename=os.path.basename(moved_file_path))
+        return FileResponse(
+            moved_file_path,
+            media_type="application/gzip",
+            filename=os.path.basename(moved_file_path),
+        )
     except Exception as e:
         return {"error": f"An error occurred: {e}"}

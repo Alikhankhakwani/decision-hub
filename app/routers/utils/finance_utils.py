@@ -3,7 +3,6 @@ import json
 import os
 from datetime import date
 from pathlib import Path
-from helper.download_file import download_file
 
 
 def get_finance_store_pro(db):

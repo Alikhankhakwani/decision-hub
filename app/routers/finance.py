@@ -3,6 +3,7 @@ from internal.database_setup import get_db
 from sqlalchemy.orm import Session
 from routers.utils.finance_utils import get_finance_store_pro
 from fastapi.responses import FileResponse
+from helper.download_file import download_file_path
 
 router = APIRouter(
     prefix="/finance",
@@ -16,7 +17,7 @@ async def finance(db: Session = Depends(get_db)):
     try:
         get_finance_store_pro(db)
         return FileResponse(
-            "C:\\Users\\engro\\Downloads\\data.json.gz",
+            download_file_path(),
             media_type="application/gzip",
             filename="data.json.gz",
             status_code=200,

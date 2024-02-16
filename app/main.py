@@ -36,40 +36,40 @@ app.include_router(
 
 app.include_router(
     transfer.router,
-    dependencies=[Depends(verify_current_token)],
+    # dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(
     inventory.router,
-    dependencies=[Depends(verify_current_token)],
+    # dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(
     human_resource.router,
-    dependencies=[Depends(verify_current_token)],
+    # dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(
     finance.router,
-    dependencies=[Depends(verify_current_token)],
+    # dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(
     profitloss.router,
-    dependencies=[Depends(verify_current_token)],
+    # dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(
     liabilities.router,
-    dependencies=[Depends(verify_current_token)],
+    # dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(
     land.router,
-    dependencies=[Depends(verify_current_token)],
+    # dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(
     legal_cases.router,
-    dependencies=[Depends(verify_current_token)],
+    # dependencies=[Depends(verify_current_token)],
 )

@@ -16,17 +16,18 @@ router = APIRouter(
 async def loans(db: Session = Depends(get_db)):
     try:
         status, payload = get_store_pro(db, "GHQ_WR_LOANS")
-        if status == "success":
-            token = get_api_token()
-            if token != "failure":
-                upload_code, upload_body = upload_data(token=token, payload=payload, endpoint="loans")
-                if upload_code == "success":
-                    return {"message": upload_body}
-                else:
-                    raise HTTPException(detail=upload_body, status_code=400)
-            else:
-                raise HTTPException(detail="Failed to get API token", status_code=400)
-        else:
+        if status != "success":
             raise HTTPException(detail=payload, status_code=400)
+
+        token = get_api_token()
+        if token == "failure":
+            raise HTTPException(detail="Failed to get API token", status_code=400)
+
+        upload_code, upload_body = upload_data(token=token, payload=payload, endpoint="loans")
+        if upload_code != "success":
+            raise HTTPException(detail=upload_body, status_code=400)
+
+        return {"message": upload_body}
     except Exception as e:
         return {"error": f"An error occurred: {e}"}
+

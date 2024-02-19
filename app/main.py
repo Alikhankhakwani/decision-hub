@@ -7,6 +7,14 @@ from routers import (
     liabilities,
     land,
     legal_cases,
+    town_planning,
+    loans,
+    plans,
+    chief_eng,
+    jv_proj,
+    isp_dtl,
+    bts_tower,
+    vendors,
 )
 from fastapi import FastAPI
 from dotenv import load_dotenv
@@ -58,4 +66,36 @@ app.include_router(
 
 app.include_router(
     legal_cases.router,
+)
+
+app.include_router(
+    town_planning.router,
+)
+
+app.include_router(
+    loans.router,
+)
+
+app.include_router(
+    plans.router,
+)
+
+app.include_router(
+    chief_eng.router,
+)
+
+app.include_router(
+    jv_proj.router,
+)
+
+app.include_router(
+    isp_dtl.router,
+)
+
+app.include_router(
+    bts_tower.router,
+)
+
+app.include_router(
+    vendors.router,
 )

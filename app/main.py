@@ -1,6 +1,4 @@
-from routers.utils.token_utils import verify_current_token
 from routers import (
-    token,
     transfer,
     inventory,
     human_resource,
@@ -10,7 +8,7 @@ from routers import (
     land,
     legal_cases,
 )
-from fastapi import Depends, FastAPI
+from fastapi import FastAPI
 from dotenv import load_dotenv
 from pathlib import Path
 
@@ -31,45 +29,33 @@ app = FastAPI(
 )
 
 app.include_router(
-    token.router,
-)
-
-app.include_router(
     transfer.router,
-    # dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(
     inventory.router,
-    # dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(
     human_resource.router,
-    # dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(
     finance.router,
-    # dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(
     profitloss.router,
-    # dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(
     liabilities.router,
-    # dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(
     land.router,
-    # dependencies=[Depends(verify_current_token)],
 )
 
 app.include_router(
     legal_cases.router,
-    # dependencies=[Depends(verify_current_token)],
 )

@@ -6,18 +6,11 @@ username = "sa"
 password = "islamabad3#4$"
 
 SQLALCHEMY_DATABASE_URL = (
-    "DRIVER={ODBC Driver 17 for SQL Server};\
-                              SERVER="
-    + server
-    + ";\
-                              DATABASE="
-    + database
-    + ";\
-                              UID="
-    + username
-    + ";\
-                              PWD="
-    + password
+    f"DRIVER={{ODBC Driver 17 for SQL Server}};"
+    f"SERVER={server};"
+    f"DATABASE={database};"
+    f"UID={username};"
+    f"PWD={password}"
 )
 
 

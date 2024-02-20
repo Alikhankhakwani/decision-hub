@@ -7,7 +7,7 @@ from repositories.upload_data import upload_data
 
 router = APIRouter(
     prefix="/town_planning",
-    tags=["town planning (procedure missing)"],
+    tags=["town planning"],
     responses={404: {"description": "Not found"}},
 )
 
@@ -15,7 +15,7 @@ router = APIRouter(
 @router.post("/")
 async def town_planning(db: Session = Depends(get_db)):
     try:
-        status, payload = get_store_pro(db, "GHQ_WR_TOWN_PLANNING")
+        status, payload = get_store_pro(db, "GHQ_WR_town_planning")
         if status != "success":
             raise HTTPException(detail=payload, status_code=400)
 

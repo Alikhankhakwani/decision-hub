@@ -7,7 +7,7 @@ from repositories.upload_data import upload_data
 
 router = APIRouter(
     prefix="/bts_towers",
-    tags=["bts towers (procedure missing)"],
+    tags=["bts towers"],
     responses={404: {"description": "Not found"}},
 )
 
@@ -15,7 +15,7 @@ router = APIRouter(
 @router.post("/")
 async def bts_towers(db: Session = Depends(get_db)):
     try:
-        status, payload = get_store_pro(db, "GHQ_WR_BTS_TOWERS")
+        status, payload = get_store_pro(db, "GHQ_WR_bts_towers")
         if status != "success":
             raise HTTPException(detail=payload, status_code=400)
 

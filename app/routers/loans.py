@@ -7,7 +7,7 @@ from repositories.upload_data import upload_data
 
 router = APIRouter(
     prefix="/loans",
-    tags=["loans (procedure missing)"],
+    tags=["loans"],
     responses={404: {"description": "Not found"}},
 )
 
@@ -15,7 +15,7 @@ router = APIRouter(
 @router.post("/")
 async def loans(db: Session = Depends(get_db)):
     try:
-        status, payload = get_store_pro(db, "GHQ_WR_LOANS")
+        status, payload = get_store_pro(db, "GHQ_WR_loans")
         if status != "success":
             raise HTTPException(detail=payload, status_code=400)
 

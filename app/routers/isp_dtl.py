@@ -7,7 +7,7 @@ from repositories.upload_data import upload_data
 
 router = APIRouter(
     prefix="/isp_dtl",
-    tags=["isp dtl (procedure missing)"],
+    tags=["isp dtl"],
     responses={404: {"description": "Not found"}},
 )
 
@@ -15,7 +15,7 @@ router = APIRouter(
 @router.post("/")
 async def isp_dtl(db: Session = Depends(get_db)):
     try:
-        status, payload = get_store_pro(db, "GHQ_WR_ISP_DTL")
+        status, payload = get_store_pro(db, "GHQ_WR_isp_dtl")
         if status != "success":
             raise HTTPException(detail=payload, status_code=400)
 

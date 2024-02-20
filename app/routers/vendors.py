@@ -7,7 +7,7 @@ from repositories.upload_data import upload_data
 
 router = APIRouter(
     prefix="/vendors",
-    tags=["vendors (procedure missing)"],
+    tags=["vendors"],
     responses={404: {"description": "Not found"}},
 )
 
@@ -15,7 +15,7 @@ router = APIRouter(
 @router.post("/")
 async def vendors(db: Session = Depends(get_db)):
     try:
-        status, payload = get_store_pro(db, "GHQ_WR_VENDOR")
+        status, payload = get_store_pro(db, "GHQ_WR_vendors")
         if status != "success":
             raise HTTPException(detail=payload, status_code=400)
 

@@ -7,7 +7,7 @@ from repositories.upload_data import upload_data
 
 router = APIRouter(
     prefix="/chief_eng",
-    tags=["chief eng (procedure missing)"],
+    tags=["chief eng"],
     responses={404: {"description": "Not found"}},
 )
 
@@ -15,7 +15,7 @@ router = APIRouter(
 @router.post("/")
 async def chief_eng(db: Session = Depends(get_db)):
     try:
-        status, payload = get_store_pro(db, "GHQ_WR_CHIEF_ENG")
+        status, payload = get_store_pro(db, "GHQ_WR_chief_eng")
         if status != "success":
             raise HTTPException(detail=payload, status_code=400)
 

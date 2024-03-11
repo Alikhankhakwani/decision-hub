@@ -15,6 +15,10 @@ from routers import (
     isp_dtl,
     bts_tower,
     vendors,
+    utility_bills,
+    telephone_dir,
+    soc_property,
+    soc_billing,
 )
 from fastapi import FastAPI
 from dotenv import load_dotenv
@@ -53,7 +57,23 @@ app.include_router(
 )
 
 app.include_router(
-    profitloss.router,
+    utility_bills.router,
+)
+
+app.include_router(
+    utility_bills.router,
+)
+
+app.include_router(
+    telephone_dir.router,
+)
+
+app.include_router(
+    soc_property.router,
+)
+
+app.include_router(
+    soc_billing.router,
 )
 
 app.include_router(

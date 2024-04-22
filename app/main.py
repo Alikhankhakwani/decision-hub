@@ -69,6 +69,10 @@ app.include_router(
 )
 
 app.include_router(
+    profitloss.router,
+)
+
+app.include_router(
     soc_property.router,
 )
 

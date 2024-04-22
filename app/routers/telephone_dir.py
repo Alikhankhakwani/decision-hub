@@ -15,7 +15,7 @@ router = APIRouter(
 @router.post("/")
 async def telephone_dir(db: Session = Depends(get_db)):
     try:
-        status, payload = get_store_pro(db, "GHQ_WR_telephone_data")
+        status, payload = get_store_pro(db, "GHQ_WR_telephone_dir")
         if status != "success":
             raise HTTPException(detail=payload, status_code=400)
 

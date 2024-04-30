@@ -19,6 +19,8 @@ from routers import (
     telephone_dir,
     soc_property,
     soc_billing,
+    allotment_details,
+    module_status,
 )
 from fastapi import FastAPI
 from dotenv import load_dotenv
@@ -122,4 +124,12 @@ app.include_router(
 
 app.include_router(
     vendors.router,
+)
+
+app.include_router(
+    allotment_details.router,
+)
+
+app.include_router(
+    module_status.router,
 )

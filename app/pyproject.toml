@@ -8,9 +8,7 @@ readme = "README.md"
 [tool.poetry.dependencies]
 python = "^3.12"
 uvicorn = "^0.25.0"
-fastapi = "^0.108.0"
 pyjwt = "^2.8.0"
-pydantic = "^2.5.3"
 python-dotenv = "^1.0.0"
 sqlalchemy = "^2.0.25"
 psycopg2-binary = "^2.9.9"
@@ -21,6 +19,8 @@ pyodbc = "^5.1.0"
 pandas = "^2.2.0"
 anyio = "^4.2.0"
 requests = "^2.31.0"
+fastapi = "^0.110.3"
+pydantic = "^2.7.1"
 
 
 [build-system]

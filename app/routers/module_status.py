@@ -13,9 +13,17 @@ router = APIRouter(
 
 
 @router.post("/")
-async def module_status(endpoint,body):
+async def module_status(endpoint,db: Session = Depends(get_db)):
     try:
-        upload_code, upload_body = module_population(endpoint=endpoint,body_data=body)
+        status, payload = get_store_pro(db, "GHQ_WR_StatusUpdate")
+        if status != "success":
+            raise HTTPException(detail=payload, status_code=400)
+        
+        token = get_api_token()
+        if token == "failure":
+            raise HTTPException(detail="Failed to get API token", status_code=400)
+
+        upload_code, upload_body = module_population(endpoint=endpoint,body_data=payload,token=token)
         if upload_code != "success":
             raise HTTPException(detail=upload_body, status_code=400)
 

@@ -15,7 +15,7 @@ router = APIRouter(
 @router.post("/")
 async def soc_property(db: Session = Depends(get_db)):
     try:
-        status, payload = get_store_pro(db, "GHQ_WR_soc_data")
+        status, payload = get_store_pro(db, "GHQ_WR_soc_Property_data")
         if status != "success":
             raise HTTPException(detail=payload, status_code=400)
 

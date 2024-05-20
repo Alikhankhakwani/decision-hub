@@ -1,7 +1,7 @@
 import requests
 import gzip
 def upload_data(endpoint,token,payload):
-    url = "http://10.10.10.12:99/api/v1/{}".format(endpoint)
+    url = "http://10.10.10.16:99/api/v1/{}".format(endpoint)
 
     headers = {
     'Content-Type': 'application/json',

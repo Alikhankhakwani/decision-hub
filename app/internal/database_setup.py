@@ -1,6 +1,6 @@
 import pyodbc
 
-server = "192.168.2.1\\dhaerp"
+server = "192.168.2.1"
 database = "DHA"
 username = "sa"
 password = "islamabad3#4$"

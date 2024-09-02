@@ -6,6 +6,7 @@ from routers import (
     profitloss,
     liabilities,
     land,
+    update_status,
     legal_cases,
     town_planning,
     loans,
@@ -41,7 +42,9 @@ app = FastAPI(
         "email": "osama.buzdar@dhamultan.org",
     },
 )
-
+app.include_router(
+    update_status.router,
+)
 app.include_router(
     transfer.router,
 )

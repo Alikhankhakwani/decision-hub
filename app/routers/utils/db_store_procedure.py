@@ -24,6 +24,7 @@ def get_store_pro(db, procedure_name: str):
             rows_json.append(row_dict)
 
         print("Data has been successfully called through store procedure")
+        print(rows_json)
         return ("success",json.dumps(rows_json))
     
     except Exception as e:

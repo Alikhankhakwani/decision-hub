@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from repositories.login import get_api_token
 from repositories.update_any_data import update_any_data
-
+from typing import List, Dict
 router = APIRouter(
     prefix="/update",
     tags=["update_data"],
@@ -11,7 +11,7 @@ router = APIRouter(
 
 
 @router.post("/")
-async def update_any(json: dict,end_point:str):
+async def update_any(json: List[Dict],end_point:str):
     try:
         token = get_api_token()
         if token == "failure":

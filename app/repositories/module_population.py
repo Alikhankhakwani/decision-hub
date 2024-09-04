@@ -1,7 +1,8 @@
 import requests
 import gzip
+from constant.app_constant import AppConstants
 def module_population(endpoint,body_data,token):
-    url = "http://10.10.10.16:99/api/v1/module_status/{}".format(endpoint)
+    url = "{}{}".format(AppConstants.BASE_URL,endpoint)
     headers = {
     'Content-Type': 'application/json',
     'Content-Encoding': 'gzip',

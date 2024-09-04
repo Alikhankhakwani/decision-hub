@@ -1,7 +1,8 @@
 import requests
 import gzip
+from constant.app_constant import AppConstants
 def upload_data(endpoint,token,payload):
-    url = "http://10.10.10.16:99/api/v1/{}".format(endpoint)
+    url = "{}{}".format(AppConstants.BASE_URL, endpoint)
     headers = {
     'Content-Type': 'application/json',
     'Content-Encoding': 'gzip',

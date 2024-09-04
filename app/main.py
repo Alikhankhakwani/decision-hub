@@ -22,6 +22,7 @@ from routers import (
     soc_billing,
     allotment_details,
     module_status,
+    update_data,
 )
 from fastapi import FastAPI
 from dotenv import load_dotenv
@@ -135,4 +136,8 @@ app.include_router(
 
 app.include_router(
     module_status.router,
+)
+
+app.include_router(
+    update_data.router,
 )

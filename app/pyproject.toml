@@ -21,6 +21,7 @@ anyio = "^4.2.0"
 requests = "^2.31.0"
 fastapi = "^0.110.3"
 pydantic = "^2.7.1"
+python-multipart = "^0.0.9"
 
 
 [build-system]

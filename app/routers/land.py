@@ -30,4 +30,3 @@ async def land(db: Session = Depends(get_db)):
         return {"message": upload_body}
     except Exception as e:
         return {"error": f"An error occurred: {e}"}
-

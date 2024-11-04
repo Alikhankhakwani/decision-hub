@@ -23,6 +23,8 @@ from routers import (
     allotment_details,
     module_status,
     update_data,
+    innovista,
+    innovista_courses,
 )
 from fastapi import FastAPI
 from dotenv import load_dotenv
@@ -140,4 +142,12 @@ app.include_router(
 
 app.include_router(
     update_data.router,
+)
+
+app.include_router(
+    innovista.router,
+)
+
+app.include_router(
+    innovista_courses.router,
 )

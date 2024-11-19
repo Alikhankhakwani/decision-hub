@@ -15,7 +15,7 @@ router = APIRouter(
 @router.post("/")
 async def transfer_details(db: Session = Depends(get_db)):
     try:
-        status, payload = get_store_pro(db, "GHQ_WR_transfer_details")
+        status, payload = get_store_pro(db, "GHQ_WR_transfer_details1")
         if status != "success":
             raise HTTPException(detail=payload, status_code=400)
 

@@ -25,6 +25,8 @@ from routers import (
     update_data,
     innovista,
     innovista_courses,
+    cnic_validator,
+    taxes,
 )
 from fastapi import FastAPI
 from dotenv import load_dotenv
@@ -45,6 +47,10 @@ app = FastAPI(
         "email": "osama.buzdar@dhamultan.org",
     },
 )
+app.include_router(
+    cnic_validator.router,
+)
+
 app.include_router(
     update_status.router,
 )
@@ -150,4 +156,8 @@ app.include_router(
 
 app.include_router(
     innovista_courses.router,
+)
+
+app.include_router(
+    taxes.router,
 )

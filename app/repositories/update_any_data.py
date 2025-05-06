@@ -4,6 +4,7 @@ import json
 from constant.app_constant import AppConstants
 def update_any_data(endpoint, token, payload):
     url = "{}{}".format(AppConstants.BASE_URL, endpoint)
+    print("ACTUAL URL\t"+url)
     headers = {
         'Content-Type': 'application/json',
         'Content-Encoding': 'gzip',

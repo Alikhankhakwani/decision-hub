@@ -2,7 +2,8 @@ import requests
 import gzip
 from constant.app_constant import AppConstants
 def module_population(endpoint,body_data,token):
-    url = "{}{}".format(AppConstants.BASE_URL,endpoint)
+    url = "{}{}{}".format(AppConstants.BASE_URL,"module_status/", endpoint)
+    print("ACTUAL URL\t"+url)
     headers = {
     'Content-Type': 'application/json',
     'Content-Encoding': 'gzip',

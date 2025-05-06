@@ -27,6 +27,7 @@ from routers import (
     innovista_courses,
     cnic_validator,
     taxes,
+    price_valuation,
 )
 from fastapi import FastAPI
 from dotenv import load_dotenv
@@ -70,9 +71,6 @@ app.include_router(
     finance.router,
 )
 
-app.include_router(
-    utility_bills.router,
-)
 
 app.include_router(
     utility_bills.router,
@@ -160,4 +158,8 @@ app.include_router(
 
 app.include_router(
     taxes.router,
+)
+
+app.include_router(
+    price_valuation.router,
 )

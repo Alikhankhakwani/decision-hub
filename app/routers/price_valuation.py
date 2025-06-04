@@ -23,7 +23,7 @@ async def price_valuation(db: Session = Depends(get_db)):
         if token == "failure":
             raise HTTPException(detail="Failed to get API token", status_code=400)
 
-        upload_code, upload_body = upload_data(token=token, payload=payload, endpoint="taxes")
+        upload_code, upload_body = upload_data(token=token, payload=payload, endpoint="price_valuation")
         if upload_code != "success":
             raise HTTPException(detail=upload_body, status_code=400)
 

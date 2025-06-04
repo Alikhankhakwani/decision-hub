@@ -1,3 +1,4 @@
+
 from routers import (
     transfer,
     inventory,
@@ -15,7 +16,6 @@ from routers import (
     jv_proj,
     isp_dtl,
     bts_tower,
-    vendors,
     utility_bills,
     telephone_dir,
     soc_property,
@@ -23,22 +23,30 @@ from routers import (
     allotment_details,
     module_status,
     update_data,
+    contractors,
+    
     innovista,
-    innovista_courses,
-    cnic_validator,
     taxes,
-    price_valuation,
+    price_valuation
 )
+
+import secrets
 from fastapi import FastAPI
 from dotenv import load_dotenv
 from pathlib import Path
-
+from fastapi.openapi.docs import get_swagger_ui_html
+from fastapi.openapi.utils import get_openapi
+from fastapi import Depends, FastAPI, HTTPException, status
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
 
 env_path = Path(".env")
 
 load_dotenv(dotenv_path=env_path)
 
 app = FastAPI(
+    docs_url=None, 
+    redoc_url=None, 
+    openapi_url = None,
     title="DECISION HUB DHAM",
     description="DHA Executive Dashboard API's",
     version="v1.0.0",
@@ -48,9 +56,30 @@ app = FastAPI(
         "email": "osama.buzdar@dhamultan.org",
     },
 )
-app.include_router(
-    cnic_validator.router,
-)
+
+
+security = HTTPBasic()
+
+def get_current_username(credentials: HTTPBasicCredentials = Depends(security)):
+    correct_username = secrets.compare_digest(credentials.username, "admin")
+    correct_password = secrets.compare_digest(credentials.password, "admin")
+    if not (correct_username and correct_password):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Incorrect email or password",
+            headers={"WWW-Authenticate": "Basic"},
+        )
+    return credentials.username
+
+
+@app.get("/docs")
+async def get_documentation(username: str = Depends(get_current_username)):
+    return get_swagger_ui_html(openapi_url="/openapi.json", title="docs")
+
+
+@app.get("/openapi.json")
+async def openapi(username: str = Depends(get_current_username)):
+    return get_openapi(title = "FastAPI", version="0.1.0", routes=app.routes)
 
 app.include_router(
     update_status.router,
@@ -133,7 +162,7 @@ app.include_router(
 )
 
 app.include_router(
-    vendors.router,
+    contractors.router,
 )
 
 app.include_router(
@@ -151,11 +180,6 @@ app.include_router(
 app.include_router(
     innovista.router,
 )
-
-app.include_router(
-    innovista_courses.router,
-)
-
 app.include_router(
     taxes.router,
 )

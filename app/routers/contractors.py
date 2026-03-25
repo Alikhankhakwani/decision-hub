@@ -1,9 +1,9 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
 from internal.database_setup import get_db
 from sqlalchemy.orm import Session
 from routers.utils.db_store_procedure import get_store_pro
 from repositories.login import get_api_token
-from repositories.upload_data import upload_data
+from repositories.upload_data import upload_data, upload_data_with_files
 
 router = APIRouter(
     prefix="/contractors",
@@ -49,23 +49,23 @@ async def add_contractor_project_details(db: Session = Depends(get_db)):
         return {"message": upload_body}
     except Exception as e:
         return {"error": f"An error occurred: {e}"}
-    
+
 @router.post("/add_contract_update_misc")
-async def add_contract_update_misc(db:Session = Depends(get_db)):
+async def add_contract_update_misc():
     try:
-        status, payload = get_store_pro(db,"GHQ_WR_contract_mis") #TODO: update the ghq store procedure
-
-        if status != "success":
-            raise HTTPException(detail=payload, status_code=400)
-
         token = get_api_token()
         if token == "failure":
-            raise HTTPException(detail="Failed to get API token", status_code=400)
+            raise HTTPException(status_code=400, detail="Failed to get API token")
 
-        upload_code, upload_body = upload_data(token=token, payload=payload, endpoint="contractor_update_misc")
+        upload_code, upload_body = upload_data_with_files(
+            endpoint="contractor_update_misc",
+            token=token
+        )
+
         if upload_code != "success":
-            raise HTTPException(detail=upload_body, status_code=400)
+            raise HTTPException(status_code=400, detail=upload_body)
 
         return {"message": upload_body}
+
     except Exception as e:
         return {"error": f"An error occurred: {e}"}

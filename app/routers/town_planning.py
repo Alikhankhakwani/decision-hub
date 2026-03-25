@@ -6,7 +6,7 @@ from repositories.login import get_api_token
 from repositories.upload_data import upload_data
 
 router = APIRouter(
-    prefix="/town_planning",
+    prefix="/inv_data_tp",
     tags=["town planning"],
     responses={404: {"description": "Not found"}},
 )

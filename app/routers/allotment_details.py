@@ -23,7 +23,7 @@ async def allotment_details(db: Session = Depends(get_db)):
         if token == "failure":
             raise HTTPException(detail="Failed to get API token", status_code=400)
 
-        upload_code, upload_body = upload_data(token=token, payload=payload, endpoint="allotments")
+        upload_code, upload_body = upload_data(token=token, payload=payload, endpoint="allotment_details")
         if upload_code != "success":
             raise HTTPException(detail=upload_body, status_code=400)
 

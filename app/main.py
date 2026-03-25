@@ -9,9 +9,11 @@ from routers import (
     land,
     update_status,
     legal_cases,
+    bank_accounts,
     town_planning,
     loans,
     plans,
+    schemes,
     chief_eng,
     jv_proj,
     isp_dtl,
@@ -21,13 +23,15 @@ from routers import (
     soc_property,
     soc_billing,
     allotment_details,
+    allotments,
     module_status,
     update_data,
     contractors,
-    
+    bank_accounts,
     innovista,
     taxes,
-    price_valuation
+    price_valuation,
+    sys_app_status
 )
 
 import secrets
@@ -99,8 +103,12 @@ app.include_router(
 app.include_router(
     finance.router,
 )
-
-
+app.include_router(
+   sys_app_status.router,
+)
+app.include_router(
+    allotments.router,
+)
 app.include_router(
     utility_bills.router,
 )
@@ -134,6 +142,9 @@ app.include_router(
 )
 
 app.include_router(
+    bank_accounts.router,
+)
+app.include_router(
     town_planning.router,
 )
 
@@ -145,6 +156,9 @@ app.include_router(
     plans.router,
 )
 
+app.include_router(
+    schemes.router,
+)
 app.include_router(
     chief_eng.router,
 )
